@@ -3,7 +3,9 @@
 > Desafio **"Criando um App de Organização de Finanças Pessoais com Vibe Coding"** — Digital Innovation One (DIO)
 > Autor: **Fred Dallalana**
 
-O **Prumo** é o conceito de um app de finanças pessoais em que **você não preenche formulários: você conversa**. Mande "gastei 42 no mercado", um áudio ou o print de um Pix, e o agente **Pru** registra, classifica e transforma isso em um plano de economia. O foco é quem tem **renda variável** (autônomos, professores com aulas avulsas, freelancers, MEIs) — o público que mais sofre com apps feitos para quem recebe salário fixo no dia 5.
+O **Prumo** é o conceito de um app de finanças pessoais em que **você não preenche formulários: você conversa**. Mande "gastei 45 no mercado" ou "recebi 300 de uma corrida" para o agente **Pru**, e ele registra, classifica e responde a única pergunta que importa no dia a dia: **"Quanto posso gastar hoje?"**
+
+O foco é quem tem **renda variável** (autônomos e MEIs, como motoristas de aplicativo, freelancers, manicures e personal trainers). É o público que mais sofre com apps feitos para quem recebe salário fixo no dia 5.
 
 Este projeto foi desenvolvido **sem escrever código**, usando o jeito *Vibe* de programar: um PRD bem escrito, lapidado com o **Claude** (Anthropic) e executado no **Lovable**.
 
@@ -25,78 +27,135 @@ Este projeto foi desenvolvido **sem escrever código**, usando o jeito *Vibe* de
 
 | | |
 |---|---|
-| **Problema** | Quem tem renda variável não sabe quanto pode gastar no mês, e os apps tradicionais exigem digitação manual e assumem um salário fixo. Resultado: a pessoa desiste do controle em poucas semanas. |
-| **Solução** | Um assistente de conversa que registra gastos e entradas por texto, áudio ou print, classifica tudo sozinho e calcula um **"salário próprio"** mensal a partir da média das entradas, guardando a sobra dos meses bons num **Colchão** para os meses fracos. |
-| **Público** | Autônomos, MEIs, professores horistas, freelancers e iniciantes em organização financeira no Brasil. |
-| **Diferencial** | Zero formulário + lógica pensada para renda irregular + linguagem brasileira do dia a dia (Pix, boleto, fatura, "vale"). |
+| **Problema** | Os apps de finanças exigem muita digitação e usam orçamento mensal fixo. Para quem tem renda variável, esse modelo quebra: nos meses bons a pessoa gasta demais, nos fracos o orçamento estoura, e ela abandona o controle. |
+| **Solução** | Registro de entradas e saídas por conversa, como no WhatsApp, e um **Salário Prumo**: um "salário" pessoal estável calculado a partir da renda média. O que sobra nos meses bons vai para a **Caixa de Equilíbrio**, que cobre os meses fracos. |
+| **Público** | Autônomos e MEIs de 22 a 40 anos, com renda irregular (geralmente via Pix), iniciantes em organização financeira e que usam principalmente o celular. |
+| **Diferencial** | Transforma renda irregular em salário fixo. A tela inicial mostra um número só: **Disponível hoje**. |
 
-### As 5 funcionalidades do MVP
+### Funcionalidades do MVP
 
-1. **Registro por conversa** — texto livre, áudio ou print de comprovante Pix.
-2. **Classificação automática** — categoria sugerida pela IA, confirmada com um toque.
-3. **Salário Próprio + Colchão** — a IA calcula quanto você pode "se pagar" por mês e quanto guardar para os meses fracos.
-4. **Metas com plano automático** — "quero juntar R$ 3.000 até julho" vira um valor semanal sugerido, ajustado conforme a renda real.
-5. **Resumo semanal do Pru** — um relatório curto, em linguagem simples, com uma única dica prática por semana.
+1. **Onboarding conversacional** — no máximo 4 perguntas no chat para configurar o Salário Prumo.
+2. **Registro por chat** — receitas e despesas em linguagem natural ("50 conto de gasolina ontem"), com confirmação e opção de desfazer.
+3. **Classificação automática** — categorias pré-definidas; o app aprende com as correções do usuário.
+4. **Salário Prumo e Caixa de Equilíbrio** — Salário Prumo = 80% da média das receitas dos últimos 3 meses; o Pru sugere guardar ou retirar da Caixa conforme o mês.
+5. **Metas** — valor-alvo e prazo, com barra de progresso e quanto falta por mês.
+6. **Dicas do Pru** — no máximo uma por dia, baseadas só nos dados do usuário, e um resumo semanal toda segunda-feira.
+7. **Relatórios simples** — despesas por categoria e receitas × despesas dos últimos 6 meses.
 
 ---
 
 ## 📝 Prompt final (PRD)
 
-Este é o prompt final, depois da revisão feita com o Claude (ver etapa 1 abaixo). Foi colado inteiro no Lovable.
+Esta é a versão final do PRD, reescrita pelo Claude depois da revisão (ver [Etapa 1](#etapa-1--lapidando-o-prd-com-o-claude)). Foi colada inteira no Lovable.
 
-```txt
+<details>
+<summary><b>📄 Ver o PRD final completo</b></summary>
+
+```markdown
 # Contexto
-Quero criar o conceito de um aplicativo de Organização de Finanças Pessoais chamado "Prumo",
-que funciona por meio de conversa com um agente de IA chamado "Pru".
-O usuário não preenche formulários: ele escreve, fala ou envia o print de um comprovante,
-e o app registra, classifica e organiza tudo.
+Crie um aplicativo web responsivo (mobile-first) de organização de finanças pessoais chamado **Prumo**. A interação principal acontece por conversa com um agente de IA chamado **Pru**: o usuário registra entradas e saídas de dinheiro escrevendo em linguagem natural, como faria no WhatsApp. Telas complementares servem para consultar, corrigir e acompanhar os dados — mas registrar nunca deve exigir preencher formulário.
 
 # Problema
-Pessoas com renda variável (autônomos, MEIs, professores horistas, freelancers) não sabem
-quanto podem gastar no mês. Os apps atuais exigem muita digitação manual e partem do
-princípio de que a pessoa recebe um salário fixo, então o orçamento "quebra" no primeiro
-mês fraco e o usuário desiste.
+Muita gente desiste de controlar as finanças porque os apps exigem muita digitação e usam orçamento mensal fixo. Para quem tem renda variável, esse modelo quebra: nos meses bons a pessoa gasta demais, nos meses fracos o orçamento estoura e ela abandona o controle.
 
 # Público-Alvo
-Brasileiros de 22 a 45 anos com renda irregular, iniciantes em controle financeiro,
-que usam Pix e WhatsApp no dia a dia e não têm paciência para planilhas.
+Trabalhadores autônomos e MEIs com renda variável, de 22 a 40 anos, iniciantes em organização financeira (ex.: motoristas de aplicativo, freelancers, manicures, personal trainers, pequenos vendedores). Recebem em valores e datas irregulares, geralmente via Pix, e usam principalmente o celular.
 
-# Funcionalidades-Chave
-1. Registro por conversa: texto livre ("gastei 42 no mercado"), áudio ou print de comprovante Pix.
-2. Classificação automática das transações, com confirmação em um toque.
-3. "Salário Próprio": o app calcula, pela média das entradas dos últimos meses, quanto o
-   usuário pode se pagar por mês; a sobra dos meses bons vai para um "Colchão" que cobre os meses fracos.
-4. Metas com plano automático: o usuário diz o objetivo e o prazo, e o Pru sugere um valor
-   semanal, reajustado conforme a renda real de cada semana.
-5. Resumo semanal: relatório curto, com gráfico simples por categoria e UMA dica prática.
+**Diferencial — Salário Prumo:** o app transforma renda irregular em um "salário" pessoal estável. Excedentes de meses bons vão para uma reserva chamada **Caixa de Equilíbrio**, que cobre os meses fracos. A tela inicial responde uma pergunta: **"Quanto posso gastar hoje?"**
+
+# Funcionalidades Chave
+
+## 1. Onboarding conversacional
+O Pru faz no máximo 4 perguntas pelo chat: nome, quanto a pessoa costuma ganhar por mês (aproximado), gastos fixos mensais (aluguel, contas, etc.) e uma primeira meta (opcional). Esses dados inicializam o Salário Prumo.
+
+## 2. Registro por chat (receitas e despesas)
+- Interpretar mensagens como "gastei 45 no mercado", "recebi 300 de uma corrida", "50 conto de gasolina ontem", "paguei luz 180,50".
+- Extrair: tipo (receita/despesa), valor, categoria, descrição e data (padrão: hoje; entender "ontem", "sexta").
+- Aceitar mais de uma transação na mesma mensagem.
+- Sempre confirmar com um resumo curto (ex.: "Anotado: R$ 45,00 em Mercado, hoje ✅") com opção de desfazer.
+- Se faltar o valor ou a mensagem for ambígua, perguntar antes de salvar. Nunca inventar valores.
+- Permitir corrigir ou apagar pelo chat ("na verdade foram 55") e pela tela de transações.
+
+## 3. Classificação automática
+- Categorias de despesa: Moradia, Contas da casa, Mercado, Alimentação fora, Transporte, Saúde, Educação, Lazer, Assinaturas, Compras, Custos do trabalho, Outros.
+- Categorias de receita: Trabalho/Serviços, Vendas, Outros.
+- O usuário pode trocar a categoria de qualquer transação; o app passa a usar a correção em descrições parecidas daquele usuário.
+
+## 4. Salário Prumo e Caixa de Equilíbrio
+- **Salário Prumo** = 80% da média das receitas dos últimos 3 meses. Enquanto não houver 3 meses de histórico, usar a renda informada no onboarding × 0,8.
+- Quando a receita do mês passar do Salário Prumo, o Pru sugere mover o excedente para a Caixa de Equilíbrio (o usuário confirma).
+- Quando a receita do mês ficar abaixo, o Pru sugere quanto retirar da Caixa para completar.
+- **Disponível hoje** = (Salário Prumo − gastos fixos − despesas variáveis já feitas no mês) ÷ dias restantes do mês. Se negativo, mostrar R$ 0,00 e um aviso amigável.
+
+## 5. Metas
+- Cada meta tem nome, valor-alvo e prazo opcional (ex.: "Reserva de emergência — R$ 3.000 até dezembro").
+- O usuário cria e aporta pelo chat ("guarda 100 pra viagem") ou pela tela de metas.
+- Mostrar barra de progresso e quanto falta por mês para cumprir o prazo.
+
+## 6. Dicas do Pru
+- Baseadas apenas nos dados do próprio usuário (ex.: "Seus gastos com Alimentação fora já estão 30% acima do mês passado").
+- No máximo 1 dica não solicitada por dia, exibida no chat.
+- Resumo semanal automático no chat (toda segunda-feira): quanto entrou, quanto saiu, maior categoria, situação da Caixa.
+
+## 7. Relatórios simples
+- Gráfico de pizza: despesas por categoria no mês.
+- Gráfico de barras: receitas × despesas dos últimos 6 meses.
+- Filtro por mês. Cada número com uma frase explicativa simples ao lado.
+
+## Telas do MVP
+1. **Login/Cadastro** (e-mail e senha).
+2. **Onboarding** (chat).
+3. **Início**: card grande "Disponível hoje", saldo da Caixa de Equilíbrio, progresso da meta principal e atalho para o chat.
+4. **Chat com o Pru** (tela principal de uso).
+5. **Transações**: lista por data, com busca, edição e exclusão.
+6. **Metas**.
+7. **Relatórios**.
+8. **Perfil**: dados do onboarding, gastos fixos, exportar dados (CSV) e excluir conta.
 
 # Agente Financeiro (Pru)
-Consultor financeiro amigável, direto e sem julgamento. Fala português do Brasil informal,
-usa frases curtas, explica termos financeiros quando aparecem e sempre termina com uma
-ação concreta. Nunca recomenda investimentos específicos nem dá conselho de crédito arriscado.
+- **Personalidade:** amigável, encorajador e direto, como um amigo que entende de dinheiro. Nunca julga nem dá bronca.
+- **Linguagem:** português do Brasil, frases curtas, sem jargão financeiro. Quando precisar de um termo técnico, explica em uma frase.
+- **Respostas:** no máximo 3 frases, salvo quando o usuário pedir mais detalhes.
+- **Limites:** não recomenda investimentos, ações, fundos, bancos, empréstimos ou cartões específicos. Se perguntado, explica conceitos de forma educativa e sugere procurar um profissional certificado. Não promete resultados.
+- **Foco:** se o assunto sair de finanças pessoais, responde com gentileza e traz a conversa de volta.
+- **Contexto:** responde com base nos dados reais do usuário (transações, metas, Caixa).
 
 # Restrições
-- Linguagem acessível, sem jargão.
-- Valores em reais (R$), datas no formato brasileiro.
-- Interface mobile-first, com o chat como tela principal.
-- Dados fictícios para a demonstração.
+- Interface e textos 100% em português do Brasil.
+- Valores em reais no formato R$ 1.234,56; datas em dd/mm/aaaa.
+- Mobile-first; deve funcionar bem em telas a partir de 360px.
+- Autenticação e banco de dados com Supabase; cada usuário acessa somente os próprios dados (Row Level Security).
+- Usar a integração de IA disponível na plataforma para o Pru; nenhuma chave de API exposta no front-end.
+- Privacidade (LGPD): permitir exportar e excluir todos os dados da conta.
+- **Fora do escopo do MVP:** integração com bancos/Open Finance, leitura de comprovantes por foto, notificações push, investimentos, múltiplas moedas, contas compartilhadas e separação contábil PF/PJ.
 
 # Entregável da IA
-1. Um plano de MVP com as 5 funcionalidades, os recursos necessários e um plano de validação inicial.
-2. O fluxo conceitual de telas, simulando a interação por conversa.
-3. Um protótipo navegável das telas principais: Onboarding, Chat, Resumo semanal, Metas e Colchão.
-Use tom educativo e escreva tudo em português.
+Construir o **MVP funcional** do Prumo com todas as telas e funcionalidades acima, com dados persistidos e o Pru operando de verdade no chat.
+
+Além disso:
+- Popular uma conta de demonstração com 3 meses de transações fictícias de um autônomo com renda variável, para testar o Salário Prumo e os relatórios.
+- Registrar em uma tabela de eventos: cadastro concluído, onboarding concluído, transação registrada (via chat ou tela), meta criada e sessão iniciada — para medir ativação (1º registro em até 24h) e retenção (registros na 2ª semana).
+- Visual limpo, acolhedor e confiável: cores calmas, botões grandes, ícones simples, tom educativo em toda a interface.
 ```
+
+</details>
 
 ---
 
 ## 🤖 Processo e interações com a IA
 
-O plano gratuito do Lovable permite **5 interações por dia**, então cada prompt foi planejado para ter um objetivo único. Os prompts usados estão em [`prompts.md`](prompts.md).
+Usei duas IAs com papéis diferentes: o **Claude** para pensar o produto e revisar o PRD, e o **Lovable** para transformar o PRD em telas. Como o plano gratuito do Lovable tem poucos créditos por dia, os prompts foram planejados para ter um objetivo único cada. Todos estão em [`prompts.md`](prompts.md).
 
 ### Etapa 1 — Lapidando o PRD com o Claude
 
-O desafio sugere o Copilot para revisar o PRD, mas permite outras ferramentas, então usei o **Claude**. Comecei pelo modelo de PRD do desafio, já com a ideia do Prumo, e pedi que ele o revisasse como um gerente de produto: apontar ambiguidades, sugerir um público mais específico e deixar o "entregável da IA" mensurável. Foi daí que saíram o recorte de **renda variável** e a ideia do **Salário Próprio + Colchão**.
+O desafio sugere o Copilot para revisar o PRD, mas permite outras ferramentas, então usei o **Claude**. Comecei pelo modelo de PRD do desafio, já com a ideia do Prumo, e pedi que ele o revisasse como um gerente de produto: apontar ambiguidades, sugerir um público mais específico e um diferencial, e reescrever o PRD.
+
+O que a revisão apontou de mais importante:
+
+- **O entregável pedia um plano, mas o Lovable constrói apps.** Pedir "um plano de MVP" poderia gerar só uma página de texto. O PRD final pede o MVP funcionando.
+- **O problema não aparecia nas funcionalidades.** O rascunho citava a renda variável, mas nenhuma funcionalidade resolvia isso. Daí nasceram o **Salário Prumo** e a **Caixa de Equilíbrio**.
+- **As receitas ficavam de fora.** Só falava em "registrar gastos", o que impede calcular saldo.
+- **Faltavam limites para o agente e para o escopo.** Sem eles, a IA poderia recomendar investimentos ou tentar integrar bancos.
 
 <details>
 <summary><b>📋 Prompt de revisão usado no Claude (com o PRD inicial)</b></summary>
@@ -159,26 +218,32 @@ Usar tom educativo e linguagem acessível, em português.
 
 </details>
 
-### Etapa 2 — Plano de MVP e protótipo no Lovable (interação 1)
+### Etapa 2 — Primeira geração no Lovable
 
-Colei o PRD final. O Lovable gerou o protótipo inicial com o chat como tela principal.
+Colei o PRD final completo e o Lovable gerou o app inteiro. A página inicial já veio com a proposta certa: a pergunta **"Quanto posso gastar hoje?"**, o card **Disponível hoje** e as três ideias centrais (anotar conversando, Salário Prumo e Caixa de Equilíbrio), além dos botões de criar conta e ver a conta de demonstração.
 
-![Primeira geração no Lovable](assets/02-lovable-mvp.png)
+![Página inicial do Prumo gerada pelo Lovable](assets/02-lovable-mvp.png)
 
-### Etapa 3 — Agente Financeiro (interação 2)
+### Etapa 3 — Onboarding conversacional com o Pru
 
-![Persona do Pru](assets/03-lovable-agente-pru.png)
+O onboarding acontece no próprio chat, como pedido no PRD: o Pru pergunta o nome, a renda mensal aproximada, os gastos fixos e a primeira meta, sempre oferecendo a opção de pular a meta. As perguntas são curtas e no tom amigável definido para o agente.
 
-### Etapa 4 — Fluxo de telas (interação 3)
+![Onboarding com o Pru no chat](assets/03-lovable-agente-pru.png)
 
-![Fluxo de telas](assets/04-lovable-fluxo-telas.png)
+### Etapa 4 — Tela Início e navegação
 
-### Etapa 5 — Ajustes do protótipo (interações 4 e 5)
+Depois do onboarding, o app leva para a tela **Início**, com a barra de navegação inferior ligando Início, Transações, Chat, Metas e Relatórios. O cálculo seguiu as fórmulas do PRD: com renda informada de R$ 3.000, o **Salário Prumo** é R$ 2.400,00 (80%), e com R$ 1.500 de gastos fixos e 15 dias restantes no mês, o **Disponível hoje** fica em R$ 60,00, ou seja, (2.400 − 1.500) ÷ 15. A meta "Comprar um carro" aparece com a barra de progresso.
 
-![Tela de Resumo semanal](assets/05-lovable-resumo-semanal.png)
-![Tela de Metas e Colchão](assets/06-lovable-metas-colchao.png)
+![Tela Início com Disponível hoje, Salário Prumo, Caixa de Equilíbrio e meta](assets/04-lovable-fluxo-telas.png)
 
-> 🔗 **Protótipo publicado no Lovable:** [COLE AQUI O LINK DO SEU PROJETO NO LOVABLE]
+### Etapa 5 — Perfil e Relatórios
+
+O **Perfil** permite corrigir renda e gastos fixos, recalcula o Salário Prumo na hora e traz a exportação dos dados em CSV, atendendo ao requisito de LGPD do PRD. A tela de **Relatórios** tem filtro por mês, os cards Entrou, Saiu e Sobrou, cada um com uma frase explicativa, e as áreas dos gráficos por categoria e dos últimos 6 meses.
+
+![Tela de Perfil](assets/05-lovable-inicio-salario-prumo.png)
+![Tela de Relatórios](assets/06-lovable-relatorios.png)
+
+> 🔗 **Protótipo publicado no Lovable:** https://screenshot-to-interface-4164.lovable.app
 
 ---
 
@@ -186,45 +251,46 @@ Colei o PRD final. O Lovable gerou o protótipo inicial com o chat como tela pri
 
 | Aspecto | Definição |
 |---|---|
-| **Papel** | Consultor financeiro pessoal para quem tem renda variável |
-| **Tom de voz** | Amigável, direto, sem julgamento; português do Brasil informal |
-| **Estilo** | Frases curtas, explica qualquer termo técnico, termina sempre com uma ação concreta |
-| **Faz** | Registra e classifica transações, calcula o Salário Próprio, sugere valores para metas, comemora pequenas vitórias |
-| **Não faz** | Não indica investimentos específicos, não recomenda empréstimos, não dá bronca |
+| **Papel** | Consultor financeiro pessoal para quem tem renda variável, "como um amigo que entende de dinheiro" |
+| **Tom de voz** | Amigável, encorajador e direto; nunca julga nem dá bronca |
+| **Estilo** | Português do Brasil, frases curtas, no máximo 3 por resposta, sem jargão (e, quando usa um termo técnico, explica) |
+| **Faz** | Registra e classifica transações, confirma cada registro, pergunta quando falta informação, sugere movimentações na Caixa, dá dicas com base nos dados do usuário |
+| **Não faz** | Não inventa valores, não recomenda investimentos, bancos, empréstimos ou cartões, não promete resultados |
 
 **Exemplo de conversa**
 
-> **Usuário:** recebi 1.800 de uma aula extra hoje
-> **Pru:** Boa! Registrei R$ 1.800 em **Entradas › Serviços**. Com isso, esse mês já passou do seu Salário Próprio (R$ 3.200). Quer mandar os R$ 600 que sobraram para o Colchão? 🛟
+> **Usuário:** recebi 300 de uma corrida e gastei 50 conto de gasolina
+> **Pru:** Anotado: **+R$ 300,00** em Trabalho/Serviços e **−R$ 50,00** em Transporte, hoje ✅ Quer desfazer algum?
 >
-> **Usuário:** manda
-> **Pru:** Feito. Seu Colchão agora cobre **1,4 mês** de gastos. A meta é chegar a 3. Bora!
+> **Usuário:** quanto posso gastar hoje?
+> **Pru:** Hoje você tem **R$ 74,00** disponíveis. Esse mês já passou do seu Salário Prumo, então dá para mandar R$ 220,00 para a Caixa de Equilíbrio. Quer que eu guarde? 🛟
 
 ---
 
-## 🗺️ Fluxo de telas
+## 🔀 Fluxo de telas
 
 ```mermaid
 flowchart TD
-    A[Onboarding<br/>3 perguntas no chat] --> B[Chat com o Pru<br/>tela principal]
-    B -->|texto, áudio ou print| C[Confirmação da transação<br/>categoria sugerida]
-    C --> B
-    B --> D[Resumo semanal<br/>gráfico + 1 dica]
-    B --> E[Metas<br/>valor semanal sugerido]
-    B --> F[Salário Próprio & Colchão]
-    D --> B
-    E --> B
-    F --> B
+    L[Login / Cadastro] --> O[Onboarding no chat<br/>até 4 perguntas]
+    O --> I[Início<br/>Disponível hoje + Caixa + meta]
+    I <--> C[Chat com o Pru<br/>tela principal de uso]
+    C -->|registro, correção, aporte| C
+    I --> T[Transações<br/>busca, edição, exclusão]
+    I --> M[Metas]
+    I --> R[Relatórios]
+    I --> P[Perfil<br/>gastos fixos, exportar CSV, excluir conta]
 ```
 
 | Tela | O que acontece |
 |---|---|
-| **Onboarding** | O Pru faz 3 perguntas: como você recebe, quanto entrou nos últimos 3 meses (aproximado) e qual é o seu primeiro objetivo. |
-| **Chat** | Tela principal. Todo registro, dúvida ou pedido acontece aqui. |
-| **Confirmação** | Cartão com valor, data e categoria sugerida; um toque confirma ou corrige. |
-| **Resumo semanal** | Gastos por categoria, comparação com a semana anterior e uma única dica. |
-| **Metas** | Lista de objetivos com barra de progresso e valor semanal sugerido. |
-| **Salário Próprio & Colchão** | Quanto você pode se pagar no mês e quantos meses o Colchão cobre. |
+| **Login/Cadastro** | Acesso com e-mail e senha. |
+| **Onboarding** | O Pru pergunta nome, renda média, gastos fixos e uma primeira meta, e calcula o Salário Prumo inicial. |
+| **Início** | Card grande com o **Disponível hoje**, saldo da Caixa de Equilíbrio, progresso da meta principal e atalho para o chat. |
+| **Chat com o Pru** | Onde tudo acontece: registrar, corrigir, aportar em metas, perguntar. |
+| **Transações** | Lista por data para consultar e corrigir. |
+| **Metas** | Objetivos com barra de progresso e quanto falta por mês. |
+| **Relatórios** | Despesas por categoria e receitas × despesas dos últimos 6 meses, cada número com uma frase explicativa. |
+| **Perfil** | Dados do onboarding, gastos fixos, exportação dos dados e exclusão da conta (LGPD). |
 
 ---
 
@@ -232,40 +298,43 @@ flowchart TD
 
 ### Recursos necessários
 
-- **IA de linguagem** para interpretar mensagens, classificar transações e gerar dicas.
-- **Transcrição de áudio** e **leitura de imagem (OCR)** para comprovantes Pix.
-- **Banco de dados** simples para transações, metas e histórico de entradas.
-- **Front-end mobile-first** (PWA) com o chat como tela principal.
+- **IA de linguagem** para interpretar mensagens, classificar transações e gerar dicas (integração de IA do próprio Lovable, sem chave exposta no front-end).
+- **Supabase** para autenticação e banco de dados, com cada usuário vendo só os próprios dados.
+- **Front-end web mobile-first**, funcionando bem a partir de 360px de largura.
+- **Tabela de eventos** para medir uso: cadastro, onboarding, transações registradas, metas criadas e sessões.
 
-### Validação inicial (4 semanas, 20 usuários com renda variável)
+### Validação inicial (2 semanas, 5 a 10 autônomos reais)
 
 | Hipótese | Métrica | Meta de sucesso |
 |---|---|---|
-| Registrar por conversa reduz a desistência | Usuários que registram algo em pelo menos 3 semanas de 4 | ≥ 60% |
-| A classificação automática é confiável | Transações aceitas sem correção | ≥ 80% |
-| O Salário Próprio faz sentido para o público | Usuários que ativam o Colchão | ≥ 50% |
-| O tom do Pru agrada | Nota média do resumo semanal (1 a 5) | ≥ 4 |
+| Registrar por conversa é fácil o bastante para começar | **Ativação:** usuários que fazem o 1º registro em até 24h | ≥ 70% |
+| O hábito se mantém | **Retenção:** usuários que registram algo na 2ª semana | ≥ 50% |
+| A classificação automática é confiável | Transações aceitas sem troca de categoria | ≥ 80% |
+| O Salário Prumo faz sentido para o público | Usuários que movem dinheiro para a Caixa de Equilíbrio | ≥ 40% |
+
+Ao fim das 2 semanas, uma conversa curta com cada participante para entender se o **Disponível hoje** mudou alguma decisão de gasto.
 
 ---
 
 ## 🪞 Reflexão sobre o processo
 
-> ✏️ *Rascunho: revisar depois de concluir as interações, trocando pelo que de fato aconteceu.*
-
 **O que funcionou bem**
-- Escrever o PRD antes de abrir o Lovable foi o que mais fez diferença: a primeira geração já veio muito próxima do que eu imaginava, porque o contexto, o público e as restrições estavam explícitos.
-- Pedir ao Claude uma revisão "como gerente de produto" trouxe um recorte de público que eu não tinha pensado e deixou a proposta mais original.
-- Usar duas IAs com papéis diferentes (o Claude para pensar o produto e o Lovable para gerar as telas) funcionou melhor do que pedir tudo a uma só.
-- Planejar cada uma das 5 interações com um objetivo único evitou desperdiçar o limite diário.
+- Pedir uma revisão "como gerente de produto" antes de abrir o Lovable foi o passo mais valioso. O Claude mostrou que meu PRD citava o problema da renda variável, mas nenhuma funcionalidade resolvia isso. Foi daí que nasceu o Salário Prumo, que virou o diferencial do app.
+- A revisão também pegou um erro que eu não tinha visto: eu pedia "um plano", mas o Lovable constrói apps. Trocar o entregável para "MVP funcional" fez a primeira geração já vir como um app de verdade, com login, onboarding e navegação.
+- Escrever as fórmulas no PRD valeu a pena: o Lovable calculou o Salário Prumo (80% da renda) e o Disponível hoje exatamente como especificado. Quando a regra está escrita, a IA não precisa adivinhar.
+- Os nomes e o tom definidos no PRD (Pru, Salário Prumo, Caixa de Equilíbrio, frases curtas e amigáveis) apareceram em todas as telas.
+- Usar duas IAs com papéis diferentes (uma para pensar o produto, outra para gerar as telas) funcionou melhor do que pedir tudo a uma só.
 
 **O que não funcionou como o esperado**
-- Pedidos com várias mudanças ao mesmo tempo geraram alterações em telas que eu não queria mexer; funcionou melhor pedir uma coisa por vez.
-- A IA às vezes inventa funcionalidades além do escopo do MVP, então foi preciso reforçar "apenas as 5 funcionalidades".
+- Os créditos gratuitos do Lovable acabaram duas vezes no meio do processo, e tive de esperar a renovação para continuar. Na prática, um projeto com PRD grande não cabe em um dia no plano gratuito: cada interação precisa valer a pena.
+- Minha conta começou sem nenhuma transação, então os relatórios ficaram vazios nos prints. A conta de demonstração com 3 meses de dados, pedida no PRD, é o que deixa os gráficos visíveis.
+- Achei um detalhe de lógica: com R$ 0,00 de entrada e de saída, o card "Sobrou" diz "Entrou mais do que saiu. Bom sinal!". A IA gera rápido, mas o resultado precisa ser testado com casos reais, inclusive os de borda.
+- O "fluxo de telas" saiu como navegação dentro do próprio app, não como um diagrama. O diagrama deste README eu montei à parte, em Mermaid.
 
 **O que aprendi sobre conversar com IAs**
-- A IA é tão boa quanto o briefing: contexto + problema + público + restrições + entregável é uma estrutura que vou levar para outros projetos.
-- Restrições ("não recomendar investimentos", "valores em R$", "mobile-first") são tão importantes quanto as funcionalidades.
-- Vibe Coding não elimina o raciocínio de produto; ele desloca o esforço do código para a clareza da intenção.
+- A IA é tão boa quanto o briefing: contexto, problema, público, restrições e entregável é uma estrutura que vou levar para outros projetos.
+- O que fica vago, a IA preenche com escolhas genéricas. Fórmulas, categorias, limites e o que está **fora do escopo** precisam estar escritos.
+- Vibe Coding não elimina o raciocínio de produto nem o teste; ele desloca o esforço do código para a clareza da intenção e para a revisão do que a IA entregou.
 
 ---
 
